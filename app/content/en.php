@@ -37,7 +37,7 @@ return [
     'home.hero.text' => "Do you have freight to move to Italy or on another European route? Send us the loading place, the destination and the cargo details to get a quote.",
     'home.hero.cta' => "Request a quote",
     'home.hero.call' => "Call now",
-    'home.hero.alt' => "Brand illustration: red tractor unit with semi-trailer, with the Benuti symbol on the cab",
+    'home.hero.alt' => "Brand illustration: red tractor unit with an extendable low-loader carrying steel lattice girders, with the Benuti symbol on the cab",
     'home.europe.title' => "A quote starts from your route and your cargo",
     'home.europe.lead' => "Benuti Company moves freight by road in Europe. We do not work from a price list: each request is assessed by route, type of cargo, weight and loading date.",
     'home.europe.body' => "The clearer the details are from the start, the fewer questions we need to ask. If you do not have everything yet, send what you know and we will settle the rest together by phone or email.",

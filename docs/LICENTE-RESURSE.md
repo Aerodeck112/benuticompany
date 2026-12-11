@@ -3,7 +3,7 @@
 | Resursă | Unde | Licență | Observații |
 |---|---|---|---|
 | Identitatea Benuti Company (simbol, logo, variante) | `brand/`, `public/assets/brand/` | Creație originală pentru acest proiect | Surse SVG editabile în `brand/logo/`; generator în `tools/brand.mjs` |
-| Camionul 3D și scena | `frontend/hero/`, `public/assets/js/hero-scene.js` | Creație originală (geometrie procedurală) | Nu folosește modele GLB sau texturi de la terți; nu reproduce un model comercial de camion |
+| Camionul 3D și scena | `frontend/hero/`, `public/assets/js/hero-scene.js` | Creație originală (geometrie procedurală) | Nu folosește modele GLB sau texturi de la terți. Modelat după fotografia firmei cu un transport de grinzi metalice pe trailer extensibil; fără însemnele producătorului |
 | Posterele eroului (AVIF / WebP) și imaginea Open Graph | `public/assets/img/` | Creație originală | Randate din aceeași scenă, cu același cadraj (`tools/render-poster.mjs`) |
 | Fotografiile cu camioane și transporturi | `brand/foto-originale/`, `public/assets/img/work/` | Furnizate de Benuti Company (din site-ul vechi) | Am folosit numai fotografiile proprii ale firmei; imaginile de stoc, pictogramele de șablon și logoul vechi din arhiva primită nu au fost preluate |
 | three.js 0.170 | inclus în `hero-scene.js` | MIT | © three.js authors |

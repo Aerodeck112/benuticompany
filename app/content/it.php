@@ -37,7 +37,7 @@ return [
     'home.hero.text' => "Hai merce da trasportare in Italia o su un'altra tratta europea? Indicaci il luogo di carico, la destinazione e i dettagli della merce per ricevere un preventivo.",
     'home.hero.cta' => "Richiedi un preventivo",
     'home.hero.call' => "Chiama ora",
-    'home.hero.alt' => "Illustrazione del marchio: trattore stradale rosso con semirimorchio e il simbolo Benuti sulla cabina",
+    'home.hero.alt' => "Illustrazione del marchio: trattore stradale rosso con carrellone allungabile carico di tralicci in acciaio e il simbolo Benuti sulla cabina",
     'home.europe.title' => "Il preventivo parte dalla tua tratta e dalla tua merce",
     'home.europe.lead' => "Benuti Company trasporta merci su strada in Europa. Non lavoriamo con un listino: ogni richiesta viene valutata in base alla tratta, al tipo di merce, al peso e alla data di carico.",
     'home.europe.body' => "Più i dati sono chiari fin dall'inizio, meno domande dovremo farti. Se non hai ancora tutti i dettagli, inviaci quello che sai: il resto lo definiamo insieme per telefono o via e-mail.",

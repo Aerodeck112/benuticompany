@@ -1,4 +1,5 @@
-// Benuti Company — procedural European tractor unit (4x2 cab-over) + 3-axle box semitrailer.
+// Benuti Company — procedural European tractor unit (4x2 cab-over) + extendable 3-axle semi low-loader
+// carrying stacked steel lattice girders, modelled after the company's own photo of such a transport.
 // Original geometry built from Three.js primitives; no external model.
 // Axes: X runs from the cab front (x = 0) towards the trailer rear (+X), Y is up, ground at y = 0.
 // The truck drives towards -X. Units are metres.
@@ -92,9 +93,13 @@ export function createTruck({ anisotropy = 4 } = {}) {
     drl: M(THREE.MeshStandardMaterial, { color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.6 }),
     amber: M(THREE.MeshStandardMaterial, { color: COLORS.orange, emissive: COLORS.orange, emissiveIntensity: 0.5, roughness: 0.4 }),
     tail: M(THREE.MeshStandardMaterial, { color: '#b00d14', emissive: '#d0101a', emissiveIntensity: 0.5, roughness: 0.4 }),
-    body: M(THREE.MeshStandardMaterial, { color: COLORS.warmWhite, roughness: 0.62, metalness: 0.02 }),
-    seam: M(THREE.MeshStandardMaterial, { color: '#d6cfc2', roughness: 0.7 }),
-    stripe: M(THREE.MeshStandardMaterial, { color: COLORS.orange, roughness: 0.5, emissive: COLORS.orange, emissiveIntensity: 0.12 }),
+    frame: M(THREE.MeshStandardMaterial, { color: '#b3131b', roughness: 0.5, metalness: 0.15 }),
+    yellow: M(THREE.MeshStandardMaterial, { color: '#f0b400', roughness: 0.55, emissive: '#f0b400', emissiveIntensity: 0.1 }),
+    aluBox: M(THREE.MeshStandardMaterial, { color: '#c9cfd2', roughness: 0.5, metalness: 0.55 }),
+    wood: M(THREE.MeshStandardMaterial, { color: '#a8834f', roughness: 0.85 }),
+    deck: M(THREE.MeshStandardMaterial, { color: '#3a2f26', roughness: 0.9 }),
+    steel: M(THREE.MeshStandardMaterial, { color: '#2b2f33', roughness: 0.6, metalness: 0.45 }),
+    strap: M(THREE.MeshStandardMaterial, { color: '#e0181f', roughness: 0.6 }),
   };
 
   const group = new THREE.Group();
@@ -135,10 +140,11 @@ export function createTruck({ anisotropy = 4 } = {}) {
     g.rotateX(Math.PI / 2);
     return g;
   };
-  const makeWheel = (parent, x, z, side, kind) => {
+  const makeWheel = (parent, x, z, side, kind, scale = 1) => {
     // kind: 'steer' (single, convex rim), 'drive' (dual, dished rim), 'trailer' (wide single, dished rim)
     const w = new THREE.Group();
-    w.position.set(x, WHEEL_R, z);
+    w.position.set(x, WHEEL_R * scale, z);
+    w.scale.setScalar(scale);
     if (side < 0) w.rotation.y = Math.PI; // local +Z always points outboard
     const spin = new THREE.Group();
     w.add(spin);
@@ -169,7 +175,7 @@ export function createTruck({ anisotropy = 4 } = {}) {
     }
     parent.add(w);
     // rolling towards -X means counter-clockwise seen from +Z; mirrored wheels spin the other way locally
-    wheels.push({ object: spin, radius: WHEEL_R, dir: side });
+    wheels.push({ object: spin, radius: WHEEL_R * scale, dir: side });
     return w;
   };
 
@@ -222,7 +228,7 @@ export function createTruck({ anisotropy = 4 } = {}) {
   facing(add(cabInner, new THREE.ShapeGeometry(roundRect(1.84, 0.74, 0.06)), mat.gloss, -EPS, 1.42, 0)); // grille panel
   for (let i = 0; i < 5; i++) box(cabInner, mat.chassis, -0.03, 0.0, 1.14 + i * 0.14, 1.18 + i * 0.14, -0.84, 0.84).castShadow = false;
   box(cabInner, mat.alu, -0.022, 0, 1.8, 1.825, -0.92, 0.92).castShadow = false; // trim above grille
-  box(cabInner, mat.plastic, -0.05, 0.12, 0.4, 0.68, -1.26, 1.26, 0.04); // lower bumper
+  box(cabInner, mat.paint, -0.05, 0.12, 0.4, 0.68, -1.26, 1.26, 0.04); // lower bumper
   box(cabInner, mat.black, -0.056, -0.04, 0.47, 0.61, -0.6, 0.6).castShadow = false; // air intake
   both((s) => {
     facing(add(cabInner, new THREE.ShapeGeometry(roundRect(0.46, 0.2, 0.05)), mat.gloss, -EPS, 0.86, s * 0.94));
@@ -269,10 +275,11 @@ export function createTruck({ anisotropy = 4 } = {}) {
     box(cabInner, mat.amber, 0.03, 0.16, 1.02, 1.08, s > 0 ? 1.24 : -1.262, s > 0 ? 1.262 : -1.24).castShadow = false;
   });
 
-  // roof deflector
-  const defl = new THREE.Shape();
-  defl.moveTo(0.72, 3.55); defl.quadraticCurveTo(1.5, 3.86, 2.3, 3.97); defl.lineTo(2.3, 3.55); defl.lineTo(0.72, 3.55);
-  add(cabInner, extrudeZ(defl, 2.3, 0.05), mat.paint);
+  // roof: amber beacons and a dark air-intake strip, as on the photographed unit
+  both((s) => {
+    add(cabInner, new THREE.CylinderGeometry(0.07, 0.08, 0.13, 16), mat.amber, 1.0, 3.66, s * 0.85);
+    box(cabInner, mat.plastic, 1.55, 2.25, 3.2, 3.5, s > 0 ? 1.25 : -1.262, s > 0 ? 1.262 : -1.25).castShadow = false;
+  });
 
   // brand decals on the cab
   const symTex = track(symbolTexture(anisotropy));
@@ -295,6 +302,7 @@ export function createTruck({ anisotropy = 4 } = {}) {
   { const g = new THREE.CylinderGeometry(0.34, 0.34, 1.35, 28); g.rotateZ(Math.PI / 2); add(tractor, g, mat.alu, 3.2, 0.7, 0.9);
     for (const dx of [-0.42, 0.42]) { const b = new THREE.CylinderGeometry(0.348, 0.348, 0.05, 28); b.rotateZ(Math.PI / 2); add(tractor, b, mat.chassis, 3.2 + dx, 0.7, 0.9); } }
   box(tractor, mat.plastic, 2.6, 3.8, 0.42, 1.0, -1.22, -0.62, 0.04);
+  both((s) => box(tractor, mat.paint, 2.32, 4.28, 0.44, 1.0, s > 0 ? 1.2 : -1.25, s > 0 ? 1.25 : -1.2, 0.03)); // side skirts
   // exhaust / air tanks hint
   { const g = new THREE.CylinderGeometry(0.11, 0.11, 0.9, 16); g.rotateZ(Math.PI / 2); add(tractor, g, mat.chassis, 4.0, 0.62, 0.0); }
   // fifth wheel
@@ -312,70 +320,160 @@ export function createTruck({ anisotropy = 4 } = {}) {
   });
   box(tractor, mat.chassis, 5.86, 5.95, 0.7, 0.96, -1.0, 1.0);
 
-  /* ---------- trailer ---------- */
-  const TX0 = 3.02, TLEN = 13.6, TX1 = TX0 + TLEN;
-  const TY0 = 1.26, TY1 = 4.0, TW = 2.55, TZ = TW / 2;
-  box(trailer, mat.body, TX0, TX1, TY0, TY1, -TZ, TZ, 0.035);
-  box(trailer, mat.chassis, TX0 - 0.01, TX1 + 0.01, TY0 - 0.12, TY0 + 0.01, -TZ - 0.01, TZ + 0.01); // bottom rail
-  box(trailer, mat.alu, TX0 - 0.008, TX1 + 0.008, TY1 - 0.07, TY1 + 0.006, -TZ - 0.008, TZ + 0.008); // top rail
+  /* ---------- trailer: extendable semi low-loader ---------- */
+  const TW = 2.55, TZ = TW / 2;
+  const NX0 = 3.15, NX1 = 6.55;          // gooseneck
+  const NY = 1.55;                       // gooseneck deck height
+  const DY = 0.98;                       // low deck height
+  const AX0 = 6.55, AX1E = 9.5;          // front deck section
+  const BX0 = 11.3, TX1 = 16.62;         // rear deck section (after the telescopic beam)
+  const TR = 0.77;                       // small low-loader wheels
+  const TWR = WHEEL_R * TR;
+
+  // chevron plate texture (red / white)
+  const chevTex = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+    const g = c.getContext('2d'); g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, 128, 64);
+    g.fillStyle = '#d0121a';
+    for (let i = -2; i < 6; i++) { g.beginPath(); g.moveTo(i * 32, 64); g.lineTo(i * 32 + 16, 64); g.lineTo(i * 32 + 48, 0); g.lineTo(i * 32 + 32, 0); g.fill(); }
+    const t = track(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const chevMat = M(THREE.MeshStandardMaterial, { map: chevTex, roughness: 0.6 });
+
+  // gooseneck
+  box(trailer, mat.frame, NX0, NX1, NY - 0.3, NY - 0.04, -TZ, TZ, 0.02);
+  box(trailer, mat.deck, NX0 + 0.02, NX1, NY - 0.04, NY, -TZ + 0.02, TZ - 0.02);
+  box(trailer, mat.chassis, KING - 0.5, KING + 0.5, 1.1, NY - 0.3, -0.6, 0.6); // kingpin plate
   both((s) => {
     const zs = s > 0 ? [TZ, TZ + EPS] : [-TZ - EPS, -TZ];
-    box(trailer, mat.stripe, TX0, TX1, TY0 + 0.06, TY0 + 0.15, ...zs).castShadow = false; // signal stripe
-    for (let i = 1; i < 12; i++) box(trailer, mat.seam, TX0 + i * (TLEN / 12) - 0.007, TX0 + i * (TLEN / 12) + 0.007, TY0 + 0.15, TY1 - 0.07, s > 0 ? TZ : -TZ - 0.003, s > 0 ? TZ + 0.003 : -TZ).castShadow = false;
-    box(trailer, mat.alu, TX0 - 0.012, TX0 + 0.07, TY0, TY1, s > 0 ? TZ - 0.06 : -TZ - 0.012, s > 0 ? TZ + 0.012 : -TZ + 0.06); // front corner post
-    box(trailer, mat.alu, TX1 - 0.07, TX1 + 0.012, TY0, TY1, s > 0 ? TZ - 0.06 : -TZ - 0.012, s > 0 ? TZ + 0.012 : -TZ + 0.06); // rear corner post
-    // side marker lamps
-    for (let i = 0; i < 5; i++) box(trailer, mat.amber, TX0 + 1.4 + i * 2.7, TX0 + 1.5 + i * 2.7, TY0 - 0.08, TY0 - 0.04, s > 0 ? TZ : -TZ - 0.014, s > 0 ? TZ + 0.014 : -TZ).castShadow = false;
+    box(trailer, mat.yellow, NX0, NX1, NY - 0.1, NY - 0.04, ...zs).castShadow = false;
+    // neck: beams dropping from the gooseneck to the low deck
+    const n = new THREE.Shape();
+    n.moveTo(NX1 - 0.9, NY - 0.04); n.lineTo(NX1, NY - 0.04); n.lineTo(NX1 + 0.55, DY); n.lineTo(NX1 + 0.55, DY - 0.34); n.lineTo(NX1 - 0.1, DY - 0.34); n.lineTo(NX1 - 0.9, NY - 0.3);
+    add(trailer, extrudeZ(n, 0.16), mat.frame, 0, 0, s * (TZ - 0.08));
   });
-  box(trailer, mat.stripe, TX0 - EPS, TX0, TY0 + 0.06, TY0 + 0.15, -TZ + 0.07, TZ - 0.07).castShadow = false;
-  // rear doors
-  box(trailer, mat.seam, TX1, TX1 + 0.004, TY0 + 0.02, TY1 - 0.08, -0.008, 0.008).castShadow = false;
-  for (const z of [-0.85, -0.28, 0.28, 0.85]) { const g = new THREE.CylinderGeometry(0.018, 0.018, TY1 - TY0 - 0.1, 8); add(trailer, g, mat.alu, TX1 + 0.025, (TY0 + TY1) / 2, z); }
-  // wordmark on both sides, front third
+  // aluminium tool box on the gooseneck, carrying the wordmark
+  const BXA = NX0 + 0.08, BXB = NX0 + 2.12, BYB = NY + 0.58;
+  box(trailer, mat.aluBox, BXA, BXB, NY, BYB, -TZ + 0.03, TZ - 0.03, 0.025);
+  box(trailer, mat.chassis, BXA - 0.01, BXB + 0.01, BYB - 0.05, BYB - 0.035, -TZ + 0.02, TZ - 0.02).castShadow = false; // lid seam
   const wm = wordmarkTexture(anisotropy); track(wm.texture);
   const wmMat = M(THREE.MeshStandardMaterial, { map: wm.texture, transparent: true, roughness: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
-  const WM_H = 0.84, WM_W = WM_H * wm.aspect;
+  const WM_H = 0.27, WM_W = WM_H * wm.aspect;
   const wmGeo = track(new THREE.PlaneGeometry(WM_W, WM_H));
   both((s) => {
     const m = new THREE.Mesh(wmGeo, wmMat);
-    m.position.set(TX0 + 0.9 + WM_W / 2, 2.72, s * (TZ + EPS * 1.6));
+    m.position.set((BXA + BXB) / 2, NY + 0.27, s * (TZ - 0.03 + EPS * 1.6));
     if (s < 0) m.rotation.y = Math.PI;
     m.renderOrder = 2;
     trailer.add(m);
   });
-  // trailer frame
-  both((s) => box(trailer, mat.chassis, TX0 + 0.9, TX1 - 0.1, 0.94, TY0 - 0.12, s * 0.5 - 0.06, s * 0.5 + 0.06));
-  box(trailer, mat.chassis, KING - 0.5, KING + 0.5, 1.1, 1.15, -0.6, 0.6);
-  const TAX = [KING + 6.35, KING + 7.66, KING + 8.97];
-  for (const ax of TAX) {
-    const g = new THREE.CylinderGeometry(0.075, 0.075, 2.0, 12); g.rotateX(Math.PI / 2); add(trailer, g, mat.chassis, ax, WHEEL_R, 0);
+  // timber headboard posts behind the box
+  both((s) => box(trailer, mat.wood, BXB + 0.12, BXB + 0.3, NY, NY + 1.05, s * 0.75 - 0.09, s * 0.75 + 0.09));
+
+  // low deck sections and the telescopic centre beam between them
+  const deckSection = (x0, x1) => {
+    box(trailer, mat.frame, x0, x1, DY - 0.16, DY - 0.03, -TZ, TZ, 0.015);
+    box(trailer, mat.deck, x0 + 0.02, x1 - 0.02, DY - 0.03, DY, -TZ + 0.03, TZ - 0.03);
     both((s) => {
-      add(trailer, archBand(0.6, 0.03, 0.2, Math.PI - 0.2, 0.44), mat.plastic, ax, WHEEL_R, s * 1.03);
-      makeWheel(trailer, ax, s * 1.03, s, 'trailer');
+      const zs = s > 0 ? [TZ, TZ + EPS] : [-TZ - EPS, -TZ];
+      box(trailer, mat.yellow, x0, x1, DY - 0.085, DY - 0.035, ...zs).castShadow = false;
+      for (let x = x0 + 0.5; x < x1 - 0.2; x += 1.3) box(trailer, mat.amber, x, x + 0.09, DY - 0.15, DY - 0.11, s > 0 ? TZ : -TZ - 0.012, s > 0 ? TZ + 0.012 : -TZ).castShadow = false;
     });
+  };
+  deckSection(AX0 + 0.5, AX1E);
+  deckSection(BX0, TX1);
+  both((s) => box(trailer, mat.frame, AX0 + 0.5, AX1E, DY - 0.36, DY - 0.16, s * (TZ - 0.09) - 0.08, s * (TZ - 0.09) + 0.08)); // outer beams, front section
+  box(trailer, mat.frame, AX0 + 0.3, TX1 - 0.3, DY - 0.5, DY - 0.16, -0.42, 0.42, 0.02);   // centre spine
+  box(trailer, mat.chassis, AX1E - 0.4, BX0 + 0.4, DY - 0.44, DY - 0.2, -0.36, 0.36);    // inner telescopic beam
+  both((s) => {
+    const zs = s > 0 ? [0.42, 0.42 + EPS] : [-0.42 - EPS, -0.42];
+    box(trailer, mat.yellow, AX1E, BX0, DY - 0.26, DY - 0.21, ...zs).castShadow = false;
+    // chevron plates at the ends of the front section and at the rear
+    for (const [x, y] of [[AX1E - 0.3, DY - 0.42], [TX1 - 0.32, DY - 0.42]]) {
+      const pl = add(trailer, new THREE.BoxGeometry(0.28, 0.24, 0.02), chevMat, x + 0.14, y + 0.02, s * (TZ - 0.011));
+      pl.castShadow = false;
+    }
+  });
+  // landing legs under the neck
+  const LEG = AX0 + 0.95;
+  both((s) => {
+    box(trailer, mat.chassis, LEG - 0.05, LEG + 0.05, 0.16, DY - 0.16, s * 0.72 - 0.05, s * 0.72 + 0.05);
+    box(trailer, mat.chassis, LEG - 0.12, LEG + 0.12, 0.12, 0.16, s * 0.72 - 0.1, s * 0.72 + 0.1);
+  });
+  // axles
+  const TAX = [13.1, 14.4, 15.7];
+  for (const ax of TAX) {
+    const g = new THREE.CylinderGeometry(0.065, 0.065, 2.0, 12); g.rotateX(Math.PI / 2); add(trailer, g, mat.chassis, ax, TWR, 0);
+    both((s) => makeWheel(trailer, ax, s * 1.06, s, 'trailer', TR));
   }
-  // landing legs
-  const LEG = KING + 2.35;
+  // rear cross member and lamps
+  box(trailer, mat.frame, TX1 - 0.1, TX1, DY - 0.5, DY - 0.03, -TZ, TZ);
   both((s) => {
-    box(trailer, mat.chassis, LEG - 0.06, LEG + 0.06, 0.2, 1.14, s * 0.8 - 0.06, s * 0.8 + 0.06);
-    box(trailer, mat.chassis, LEG - 0.14, LEG + 0.14, 0.14, 0.2, s * 0.8 - 0.12, s * 0.8 + 0.12);
+    box(trailer, mat.tail, TX1 - 0.01, TX1 + 0.02, DY - 0.42, DY - 0.28, s * 0.95 - 0.24, s * 0.95 + 0.24).castShadow = false;
+    box(trailer, mat.plastic, TAX[2] + 0.5, TAX[2] + 0.53, 0.22, DY - 0.16, s * 1.06 - 0.2, s * 1.06 + 0.2); // mud flap
   });
-  box(trailer, mat.chassis, LEG - 0.03, LEG + 0.03, 0.62, 0.68, -0.8, 0.8);
-  // side under-run guards + pallet box
-  both((s) => {
-    const z0 = s * 1.2 - 0.025, z1 = s * 1.2 + 0.025;
-    box(trailer, mat.alu, LEG + 0.5, TAX[0] - 0.75, 0.52, 0.64, z0, z1);
-    box(trailer, mat.alu, LEG + 0.5, TAX[0] - 0.75, 0.84, 0.96, z0, z1);
-    for (const x of [LEG + 0.9, (LEG + TAX[0]) / 2 - 0.1, TAX[0] - 1.15]) box(trailer, mat.chassis, x - 0.03, x + 0.03, 0.5, 1.14, s * 1.16 - 0.02, s * 1.16 + 0.02);
-  });
-  box(trailer, mat.plastic, LEG + 1.0, LEG + 2.6, 0.5, 1.0, -1.05, 1.05, 0.03);
-  // rear under-run bar and lamps
-  box(trailer, mat.chassis, TX1 - 0.16, TX1 - 0.04, 0.48, 0.62, -1.22, 1.22);
-  both((s) => {
-    box(trailer, mat.chassis, TX1 - 0.14, TX1 - 0.06, 0.6, 1.14, s * 0.55 - 0.04, s * 0.55 + 0.04);
-    box(trailer, mat.tail, TX1 - 0.03, TX1 + 0.015, 0.95, 1.1, s * 0.92 - 0.26, s * 0.92 + 0.26).castShadow = false;
-  });
-  box(trailer, mat.chassis, TX1 - 0.05, TX1, 0.9, 1.14, -1.24, 1.24);
+
+  /* ---------- load: stacked steel lattice girders ---------- */
+  const LX0 = BXB + 0.42, LX1 = TX1 - 0.25, LLEN = LX1 - LX0;
+  const LY0 = NY + 0.14, LAYERS = 7, LH = 0.085, LGAP = 0.028, LZ = 1.12;
+  const LTOP = LY0 + LAYERS * (LH + LGAP) - LGAP;
+  // zig-zag web of a lattice girder, drawn once and tiled along the load
+  const webTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d'); g.clearRect(0, 0, 64, 64);
+    g.strokeStyle = '#555c62'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-2, 62); g.lineTo(32, 2); g.lineTo(66, 62); g.stroke();
+    const t = track(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping; t.repeat.set(Math.round(LLEN / 0.2), 1); t.anisotropy = anisotropy; return t;
+  })();
+  const webMat = M(THREE.MeshStandardMaterial, { map: webTex, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.5 });
+  const gridTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d'); g.clearRect(0, 0, 64, 64);
+    g.fillStyle = '#555c62'; g.fillRect(0, 0, 64, 12); g.fillRect(0, 0, 7, 64);
+    const t = track(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.round(LLEN / 0.6), 14); t.anisotropy = anisotropy; return t;
+  })();
+  const gridMat = M(THREE.MeshStandardMaterial, { map: gridTex, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.5 });
+  const webGeo = track(new THREE.PlaneGeometry(LLEN, LH));
+  const topGeo = track(new THREE.PlaneGeometry(LLEN, LZ * 2));
+  const chordGeo = track(new THREE.BoxGeometry(LLEN, 0.022, 0.022));
+  const endGeo = track(new THREE.PlaneGeometry(LZ * 2, LH));
+  const endTex = track(webTex.clone()); endTex.repeat.set(12, 1); endTex.needsUpdate = true;
+  const endMat = M(THREE.MeshStandardMaterial, { map: endTex, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.5 });
+  const LXC = (LX0 + LX1) / 2;
+  // dark core so the stack reads as dense steel rather than as wireframe
+  box(trailer, mat.steel, LX0 + 0.05, LX1 - 0.05, LY0 + 0.01, LY0 + LAYERS * (LH + LGAP) - LGAP - 0.012, -LZ + 0.07, LZ - 0.07);
+  for (let i = 0; i < LAYERS; i++) {
+    const y0 = LY0 + i * (LH + LGAP), yc = y0 + LH / 2;
+    for (const z of [-LZ, -LZ * 0.5, 0, LZ * 0.5, LZ]) {
+      const w = new THREE.Mesh(webGeo, webMat); w.position.set(LXC, yc, z); w.castShadow = true; trailer.add(w);
+      for (const y of [y0, y0 + LH]) { const c = new THREE.Mesh(chordGeo, mat.steel); c.position.set(LXC, y, z); c.castShadow = true; trailer.add(c); }
+    }
+    const top = new THREE.Mesh(topGeo, gridMat); top.rotation.x = -Math.PI / 2; top.position.set(LXC, y0 + LH + 0.012, 0); top.castShadow = true; trailer.add(top);
+    for (const x of [LX0, LX1]) { const e = new THREE.Mesh(endGeo, endMat); e.rotation.y = Math.PI / 2; e.position.set(x, yc, 0); trailer.add(e); }
+    // timber spacers between layers
+    if (i > 0) for (let x = LX0 + 0.6; x < LX1; x += 2.35) box(trailer, mat.wood, x - 0.05, x + 0.05, y0 - LGAP, y0, -LZ - 0.04, LZ + 0.04);
+  }
+  // bearers on the gooseneck and trestles on the low deck carry the stack level
+  for (const x of [LX0 + 0.35, NX1 - 0.25]) box(trailer, mat.wood, x - 0.07, x + 0.07, NY, LY0, -LZ - 0.03, LZ + 0.03);
+  for (const x of [AX0 + 1.5, AX1E - 0.45, BX0 + 0.55, TAX[1] - 0.1, TX1 - 0.75]) {
+    both((s) => box(trailer, mat.frame, x - 0.05, x + 0.05, DY, LY0 - 0.1, s * 0.8 - 0.05, s * 0.8 + 0.05));
+    box(trailer, mat.frame, x - 0.06, x + 0.06, LY0 - 0.2, LY0 - 0.1, -LZ, LZ);
+    box(trailer, mat.wood, x - 0.07, x + 0.07, LY0 - 0.1, LY0, -LZ - 0.03, LZ + 0.03);
+  }
+  // red lashing straps over the stack
+  const strap = (x, yBottom) => {
+    box(trailer, mat.strap, x - 0.03, x + 0.03, LTOP + 0.012, LTOP + 0.022, -LZ - 0.03, LZ + 0.03).castShadow = false;
+    both((s) => {
+      const z = s * (LZ + 0.03), zb = s * (TZ - 0.02), h = LTOP + 0.02 - yBottom;
+      const len = Math.hypot(h, zb - z);
+      const m = add(trailer, new THREE.BoxGeometry(0.06, len, 0.01), mat.strap, x, (LTOP + 0.02 + yBottom) / 2, (z + zb) / 2);
+      m.rotation.x = Math.atan2(zb - z, -h) + Math.PI; m.castShadow = false;
+    });
+  };
+  for (const x of [LX0 + 0.9, NX1 - 0.6]) strap(x, NY - 0.04);
+  for (const x of [AX0 + 2.1, AX1E - 0.9, BX0 + 1.1, TAX[0] + 0.4, TAX[2] - 0.3, TX1 - 0.55]) strap(x, DY - 0.05);
 
   group.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
 

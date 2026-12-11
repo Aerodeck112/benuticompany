@@ -14,11 +14,11 @@ const DEG = Math.PI / 180;
 const PRESET = {
   mobile: [
     { az: 27, el: 6, d: 21.5, tx: 5.6, ty: 1.7, fov: 24 },
-    { az: 48, el: 7, d: 27, tx: 7.6, ty: 1.7, fov: 24 },
+    { az: 52, el: 8, d: 30, tx: 8.3, ty: 1.4, fov: 24 },
   ],
   desktop: [
     { az: 32, el: 5.5, d: 14.6, tx: 3.9, ty: 1.9, fov: 24 },
-    { az: 58, el: 6.5, d: 21, tx: 6.7, ty: 1.9, fov: 24 },
+    { az: 60, el: 7.5, d: 27.5, tx: 7.7, ty: 1.5, fov: 24 },
   ],
 };
 // Pure function of stage aspect ratio and scroll progress (0..1).

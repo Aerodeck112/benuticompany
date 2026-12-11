@@ -40,7 +40,7 @@ return [
     'home.hero.text' => 'Ai marfă de transportat în Italia sau pe o altă rută europeană? Trimite-ne locul de încărcare, destinația și detaliile mărfii pentru o ofertă.',
     'home.hero.cta' => 'Solicită o ofertă',
     'home.hero.call' => 'Sună acum',
-    'home.hero.alt' => 'Ilustrație de brand: cap tractor roșu cu semiremorcă, cu simbolul Benuti pe cabină',
+    'home.hero.alt' => 'Ilustrație de brand: cap tractor roșu cu trailer extensibil încărcat cu grinzi metalice, cu simbolul Benuti pe cabină',
     'home.europe.title' => 'O ofertă pornește de la ruta și marfa ta',
     'home.europe.lead' => 'Benuti Company transportă mărfuri pe șosea în Europa. Nu lucrăm cu o listă de prețuri: fiecare solicitare este analizată după rută, tipul mărfii, greutate și data de încărcare.',
     'home.europe.body' => 'Cu cât datele sunt mai clare de la început, cu atât revenim cu mai puține întrebări. Dacă nu ai încă toate detaliile, trimite ce știi, iar restul îl lămurim împreună la telefon sau pe e-mail.',
