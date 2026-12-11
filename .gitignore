@@ -1,0 +1,17 @@
+/node_modules/
+/storage/config.php
+/storage/installed.lock
+/storage/maintenance.flag
+/storage/logs/*
+/storage/backups/*
+/storage/private/*
+/storage/sessions/*
+/storage/cache/*
+/storage/updates/*
+!/storage/**/.gitkeep
+/public/uploads/*
+!/public/uploads/.htaccess
+/public/app-path.php
+/release-keys/
+/dist/
+/brand/benuti-logo-kit.zip

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="520" height="128">
+  <!-- Sursă editabilă. Simbolul: două trasee cu contur (stroke) de 5.6 unități pe o grilă de 64.
+       Textul este live și cere fontul Barlow Condensed (OFL), livrat în brand/fonts. -->
+  <g id="simbol" transform="translate(-5.2 0)" fill="none" stroke-width="5.6" stroke-linejoin="round">
+    <path id="traseu-exterior" d="M8 57V7H33A12 12 0 0 1 33 31H35A13 13 0 0 1 35 57H27" stroke="#0A2530"/>
+    <path id="traseu-interior" d="M17.2 57V16.2H33A2.8 2.8 0 0 1 33 21.8A9.2 9.2 0 0 0 35 40.2A3.8 3.8 0 0 1 35 47.8H27" stroke="#FF6A13"/>
+  </g>
+  <text id="benuti" x="59.6" y="39.5" font-family="'Barlow Condensed'" font-weight="700" font-size="46" fill="#0A2530">BENUTI</text>
+  <text id="company" x="60.2" y="59.3" font-family="'Barlow Condensed'" font-weight="500" font-size="17" letter-spacing="7.6" fill="#0A2530">COMPANY</text>
+</svg>

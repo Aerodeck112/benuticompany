@@ -1,0 +1,2 @@
+# Acces interzis prin HTTP. Acest director nu trebuie să fie public.
+Require all denied
