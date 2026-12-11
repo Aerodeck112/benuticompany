@@ -21,10 +21,10 @@ Site-ul arată complet și fără aceste date; ele apar public doar după ce sun
 - [ ] Recitirea textelor în română, italiană și engleză. Nu conțin cifre despre flotă, vechime, clienți, țări deservite sau termene; adăugați astfel de informații numai dacă sunt reale.
 - [ ] Pagina Companie: câteva rânduri reale despre firmă (opțional)
 
-## Texte preluate din site-ul vechi (de confirmat)
-- [ ] „Transport agabaritic” menționează mărfuri periculoase și perisabile. Păstrați formularea numai dacă firma are autorizările și echipamentele corespunzătoare (de exemplu ADR, respectiv semiremorci frigorifice).
-- [ ] „Parteneriate solide în întreaga lume”, „rețea extinsă de rute”, „flotă diversificată” — texte preluate ca atare; se pot edita din Panou → Conținut → Acasă.
-- [ ] Fotografiile arată numere de înmatriculare. Dacă nu doriți să fie vizibile, trimiteți variante cu numerele acoperite.
+## Texte și fotografii preluate din site-ul vechi
+- [x] Mențiunea despre mărfuri periculoase și perisabile din „Transport agabaritic” — confirmată de proprietar, rămâne.
+- [x] Numerele de înmatriculare vizibile în fotografii — confirmat de proprietar, rămân așa.
+- Textele se pot edita oricând din Panou → Conținut → Acasă / Companie, în toate cele trei limbi.
 
 ## Confidențialitate (de validat juridic)
 - [ ] Politica de confidențialitate descrie prelucrarea reală făcută de site. De confirmat: termenul de păstrare (în text: cel mult 3 ani de la ultima comunicare), temeiurile legale și numele furnizorului de găzduire, dacă doriți să îl menționați.
