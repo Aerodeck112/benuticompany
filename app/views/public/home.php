@@ -61,6 +61,39 @@ $main = $phones[0]['number'] ?? '';
   </div>
 </section>
 
+<section class="sec sec--services">
+  <div class="wrap">
+    <div class="services__head">
+      <h2 class="h2"><?= e(t('home.services.title')) ?></h2>
+      <p class="lead"><?= e(t('home.services.lead')) ?></p>
+    </div>
+    <div class="services__pair">
+<?php foreach (['intl' => 'prelata-international', 'national' => 'platforma-plase'] as $key => $img): ?>
+      <article class="svc">
+        <div class="svc__img"><?= photo($img, '(max-width: 760px) 100vw, 46vw') ?></div>
+        <h3 class="h3"><?= e(t("home.services.$key.title")) ?></h3>
+        <p><?= e(t("home.services.$key.text")) ?></p>
+      </article>
+<?php endforeach; ?>
+    </div>
+  </div>
+  <article class="svc-wide">
+    <div class="svc-wide__img"><?= photo('agabaritic-lazi', '(max-width: 900px) 100vw, 58vw') ?></div>
+    <div class="svc-wide__copy">
+      <h3 class="h2"><?= e(t('home.services.oversize.title')) ?></h3>
+      <p class="lead"><?= e(t('home.services.oversize.text')) ?></p>
+      <p><a class="btn btn--accent" href="#oferta"><?= e(t('home.services.cta')) ?></a></p>
+    </div>
+  </article>
+  <div class="wrap why">
+    <div class="why__list">
+      <h2 class="h2"><?= e(t('home.why.title')) ?></h2>
+      <div class="dashlist"><?= rich(t('home.why.list')) ?></div>
+    </div>
+    <div class="why__img"><?= photo('flota', '(max-width: 900px) 100vw, 50vw') ?></div>
+  </div>
+</section>
+
 <section class="sec sec--steps">
   <div class="wrap">
     <h2 class="h2"><?= e(t('home.steps.title')) ?></h2>

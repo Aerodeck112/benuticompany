@@ -304,4 +304,36 @@ address{font-style:normal}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+/* Servicii și fotografii ale firmei */
+.sec--services{background:var(--paper);padding-bottom:0}
+.services__head{max-width:52rem;margin-bottom:clamp(32px,5vw,64px)}
+.services__pair{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.svc__img,.svc-wide__img,.why__img,.gallery__item{overflow:hidden;background:var(--petrol-800)}
+.svc__img img,.svc-wide__img img,.why__img img,.gallery__item img{display:block;width:100%;height:100%;object-fit:cover}
+.svc__img{aspect-ratio:4/3;margin-bottom:1.25rem}
+.svc:nth-child(2){padding-top:clamp(0px,6vw,88px)}
+.svc:nth-child(2) .svc__img{aspect-ratio:16/10}
+.svc p{max-width:34em}
+.svc-wide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:var(--sec);background:var(--petrol-900);color:var(--warm)}
+.svc-wide__img{min-height:320px}
+.svc-wide__copy{align-self:center;padding:clamp(28px,5vw,80px);border-left:4px solid var(--accent)}
+.svc-wide__copy .h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+.svc-wide__copy .btn{margin-top:1.5rem}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:var(--sec)}
+.why__img{aspect-ratio:16/9}
+.sec--gallery{background:var(--warm)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);list-style:none;padding:0;margin:0}
+.gallery__item{aspect-ratio:4/3}
+.gallery__item--wide{grid-column:1/-1;aspect-ratio:21/9}
+@media (max-width:900px){
+  .svc-wide,.why{grid-template-columns:1fr}
+  .svc-wide__copy{border-left:0;border-top:4px solid var(--accent)}
+  .why__img{order:-1}
+}
+@media (max-width:760px){
+  .services__pair{grid-template-columns:1fr}
+  .svc:nth-child(2){padding-top:0}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery__item--wide{aspect-ratio:16/9}
+}
 @media print{.top__nav,.top__toggle,.bar,.hero__stage,.hero__road,.lane::before,.lane::after{display:none!important}body{background:#fff}}

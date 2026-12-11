@@ -126,3 +126,17 @@ function excerpt(?string $s, int $len = 90): string
     $s = trim(preg_replace('/\s+/u', ' ', (string) $s) ?? '');
     return mb_strlen($s) > $len ? mb_substr($s, 0, $len - 1) . '…' : $s;
 }
+
+/** Fotografie a firmei din assets/img/work, cu variante 640/1280 px. */
+function photo(string $name, string $sizes = '100vw', bool $lazy = true): string
+{
+    static $dims = null;
+    $dims ??= require BENUTI_ROOT . '/app/content/photos.php';
+    if (!isset($dims[$name])) {
+        return '';
+    }
+    [$w, $h] = $dims[$name];
+    $small = asset("img/work/$name-640.webp");
+    $large = asset("img/work/$name-1280.webp");
+    return '<img src="' . e($large) . '" srcset="' . e($small) . ' 640w, ' . e($large) . ' ' . $w . 'w" sizes="' . e($sizes) . '" alt="' . e(t("photo.$name")) . '" width="' . $w . '" height="' . $h . '"' . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">';
+}

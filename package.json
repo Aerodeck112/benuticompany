@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node tools/build-assets.mjs",
     "poster": "node tools/render-poster.mjs",
-    "brand": "node tools/build-brand.mjs"
+    "brand": "node tools/build-brand.mjs",
+    "photos": "node tools/build-photos.mjs"
   },
   "devDependencies": {
     "@fontsource/barlow": "^5.1.0",

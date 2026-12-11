@@ -58,6 +58,8 @@ Accesibilitate, bune practici și SEO: 100 pe toate cele patru.
 - Cu scena 3D forțată pe redare software, aceeași pagină a obținut 66 (telefon) și 70 (desktop), cu timp de blocare de 17 s, respectiv 5 s. De aceea site-ul detectează acum redarea software și dispozitivele slabe (sub 4 nuclee, sub 4 GB memorie, economisire de date, 2G) și rămâne pe poster.
 - Scena 3D (140 KB comprimat) se încarcă numai după afișarea paginii și se oprește când nu este vizibilă.
 
+**Actualizare după integrarea textelor și fotografiilor firmei** (secțiunea de servicii pe prima pagină, misiunea și galeria pe pagina Companie): prima pagină, telefon — performanță 96, LCP 2,4 s, CLS 0, transfer total 602 KB (fotografiile se încarcă doar când ajung în zona vizibilă); accesibilitate, bune practici și SEO 100. Paginile RO / IT / EN se încarcă fără erori.
+
 ## Ce NU a putut fi verificat aici și trebuie validat pe găzduirea finală
 1. **Scena 3D pe plăci video reale.** A fost verificată funcțional doar cu redare software (pornire, intrarea camionului, dezvăluirea numelui la derulare, potrivirea cu posterul). Fluiditatea și consumul pe telefoane și laptopuri reale trebuie verificate. Imperfecțiuni cunoscute: reflexia de pe deflectorul cabinei este puțin arsă; la derulare completă pe desktop cabina este parțial tăiată în stânga.
 2. **HTTPS.** Testele au rulat pe HTTP. Cookie-ul de sesiune primește automat atributul Secure sub HTTPS, iar panoul avertizează dacă este folosit fără criptare; de confirmat după activarea certificatului.
