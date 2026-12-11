@@ -3,8 +3,8 @@
 Site-ul arată complet și fără aceste date; ele apar public doar după ce sunt completate în panou.
 
 ## Date legale și de contact (Panou → Setări)
-- [ ] CUI și numărul de la Registrul Comerțului
-- [ ] Sediul social (stradă, localitate, județ, cod poștal). Adresa și harta apar pe pagina Contact numai după completare; pentru hartă sunt necesare și coordonatele.
+- [x] CUI 25656087, Nr. Reg. Com. J2009000576261 și sediul (Str. Prof. Dr. Simion C. Mândrescu nr. 1, Târgu Mureș, Mureș) sunt deja incluse în pachet, din datele furnizate de proprietar. De verificat scrierea și de completat codul poștal.
+- [ ] Harta de pe pagina Contact apare numai după completarea coordonatelor (latitudine / longitudine) în Setări.
 - [ ] Program de lucru (opțional)
 - [ ] Confirmarea celor trei numere de telefon și, dacă doriți, o etichetă pentru fiecare (nu am atribuit persoane sau funcții)
 

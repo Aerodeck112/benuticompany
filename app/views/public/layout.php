@@ -33,7 +33,7 @@ $org = array_filter([
     'logo' => App::origin() . url('assets/brand/icon-512.png'),
     'email' => $email,
     'telephone' => array_map(static fn ($p) => substr(tel_href($p['number']), 4), $phones),
-    'vatID' => trim((string) Settings::get('company.cui')),
+    'taxID' => trim((string) Settings::get('company.cui')),
     'address' => $address ? array_filter([
         '@type' => 'PostalAddress', 'streetAddress' => $address['street'], 'addressLocality' => $address['city'],
         'addressRegion' => $address['county'], 'postalCode' => $address['postal'], 'addressCountry' => $address['country'],
