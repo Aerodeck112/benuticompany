@@ -45,19 +45,19 @@ async function capture(w, h) {
   return buf; // 2x supersampled
 }
 const kb = (f) => `${(fs.statSync(f).size / 1024).toFixed(1)} KB`;
-async function write(src, name, w, h) {
+async function write(src, name, w, h, webp = true) {
   const base = sharp(src).resize(w, h, { kernel: 'lanczos3' });
   const a = path.join(img, `${name}.avif`), b = path.join(img, `${name}.webp`);
   await base.clone().avif({ quality: 58, effort: 7 }).toFile(a);
-  await base.clone().webp({ quality: 74, alphaQuality: 80, effort: 6 }).toFile(b);
-  console.log(`${name}: avif ${kb(a)}, webp ${kb(b)}`);
+  if (webp) await base.clone().webp({ quality: 74, alphaQuality: 80, effort: 6 }).toFile(b);
+  console.log(`${name}: avif ${kb(a)}${webp ? `, webp ${kb(b)}` : ''}`);
 }
 const desktop = await capture(1440, 960);
 const mobile = await capture(960, 720);
 await browser.close(); server.close();
 
 await write(desktop, 'hero-truck-desktop', 1440, 960);
-await write(desktop, 'hero-truck-desktop-2160', 2160, 1440);
+await write(desktop, 'hero-truck-desktop-2160', 2160, 1440, false); // doar AVIF: ține pachetul sub 2 MB
 await write(mobile, 'hero-truck-mobile', 960, 720);
 
 // Open Graph default: truck on petrol with the on-dark logo top-left.

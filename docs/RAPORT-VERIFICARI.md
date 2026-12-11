@@ -1,4 +1,4 @@
-# Raport de verificări — versiunea 1.0.0
+# Raport de verificări — versiunea 1.0.1
 
 Data: 11.12.2026. Toate verificările de mai jos au fost rulate efectiv; unde ceva nu a putut fi verificat, scrie explicit.
 
@@ -59,6 +59,8 @@ Accesibilitate, bune practici și SEO: 100 pe toate cele patru.
 - Scena 3D (140 KB comprimat) se încarcă numai după afișarea paginii și se oprește când nu este vizibilă.
 
 **Actualizare după integrarea textelor și fotografiilor firmei** (secțiunea de servicii pe prima pagină, misiunea și galeria pe pagina Companie): prima pagină, telefon — performanță 96, LCP 2,4 s, CLS 0, transfer total 602 KB (fotografiile se încarcă doar când ajung în zona vizibilă); accesibilitate, bune practici și SEO 100. Paginile RO / IT / EN se încarcă fără erori.
+
+**Versiunea 1.0.1**: pachetul de actualizare (sub 2 MB, ca să încapă în limita obișnuită de încărcare) a fost aplicat din panou peste o instalare 1.0.0 cu limita de 2 MB: actualizare încheiată, cont și date păstrate, conținutul nou vizibil.
 
 ## Ce NU a putut fi verificat aici și trebuie validat pe găzduirea finală
 1. **Scena 3D pe plăci video reale.** A fost verificată funcțional doar cu redare software (pornire, intrarea camionului, dezvăluirea numelui la derulare, potrivirea cu posterul). Fluiditatea și consumul pe telefoane și laptopuri reale trebuie verificate. Modelul a fost refăcut ulterior după fotografia firmei (cap tractor roșu, trailer extensibil cu grinzi metalice); posterele au fost regenerate din același model. La derulare completă pe desktop cabina este parțial tăiată în stânga, intenționat, pentru a aduce trailerul în cadru.

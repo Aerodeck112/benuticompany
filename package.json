@@ -1,7 +1,7 @@
 {
   "name": "benuti-company-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build tooling for the Benuti Company website (dev only; nothing here runs in production).",
   "scripts": {
     "build": "node tools/build-assets.mjs",

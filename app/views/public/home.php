@@ -21,7 +21,7 @@ $main = $phones[0]['number'] ?? '';
         <source media="(max-width: 760px)" type="image/avif" srcset="<?= e(asset('img/hero-truck-mobile.avif')) ?>">
         <source media="(max-width: 760px)" type="image/webp" srcset="<?= e(asset('img/hero-truck-mobile.webp')) ?>">
         <source type="image/avif" srcset="<?= e(asset('img/hero-truck-desktop.avif')) ?> 1440w, <?= e(asset('img/hero-truck-desktop-2160.avif')) ?> 2160w" sizes="(max-width: 1100px) 100vw, 62vw">
-        <source type="image/webp" srcset="<?= e(asset('img/hero-truck-desktop.webp')) ?> 1440w, <?= e(asset('img/hero-truck-desktop-2160.webp')) ?> 2160w" sizes="(max-width: 1100px) 100vw, 62vw">
+        <source type="image/webp" srcset="<?= e(asset('img/hero-truck-desktop.webp')) ?>">
         <img src="<?= e(asset('img/hero-truck-desktop.webp')) ?>" alt="<?= e(t('home.hero.alt')) ?>" width="1440" height="960" fetchpriority="high" decoding="async">
       </picture>
       <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>

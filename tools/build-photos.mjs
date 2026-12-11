@@ -7,7 +7,7 @@ const meta = {};
 for (const f of fs.readdirSync(src).filter((x) => /\.(jpe?g|png)$/i.test(x)).sort()) {
   const name = path.parse(f).name;
   for (const w of [1280, 640]) {
-    const info = await sharp(path.join(src, f)).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 76 }).toFile(path.join(out, `${name}-${w}.webp`));
+    const info = await sharp(path.join(src, f)).rotate().resize({ width: w === 1280 ? 1100 : w, withoutEnlargement: true }).webp({ quality: 62, effort: 6 }).toFile(path.join(out, `${name}-${w}.webp`));
     if (w === 1280) meta[name] = [info.width, info.height];
     console.log(`${name}-${w}.webp ${(info.size / 1024).toFixed(0)} KB ${info.width}x${info.height}`);
   }
