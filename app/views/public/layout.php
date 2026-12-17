@@ -132,6 +132,7 @@ $org = array_filter([
     <p><?= e(t('ui.footer.rights', ['year' => date('Y')])) ?><?php
       $legal = array_filter([trim((string) Settings::get('company.cui')) !== '' ? 'CUI ' . Settings::get('company.cui') : '', trim((string) Settings::get('company.reg_com'))]);
       echo $legal ? ' · ' . e(implode(' · ', $legal)) : ''; ?></p>
+    <p><a lang="en" href="https://vitim.ro/servicii/site-uri-web" rel="noopener" target="_blank">Powered by VITIM</a></p>
   </div>
 </footer>
 <?php if (empty($hideBar) && $mainPhone !== ''): ?>
